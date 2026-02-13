@@ -7,11 +7,20 @@ class BookParser:
     Given one of the specific book articles, find out the data about the book
     (title, rating, price).
     """
+
+    RATINGS = {
+        'One': 1,
+        'Two': 2,
+        'Three': 3,
+        'Four': 4,
+        'Five': 5
+    }
+
     def __init__(self, parent):
         self.parent = parent
 
     def __repr__(self):
-        return f"<Book '{self.title}' rated {self.rating} at £{self.price}>"
+        return f"<Book '{self.title}', £{self.price} ({self.rating} stars)>"
 
     @property
     def title(self):
@@ -28,7 +37,8 @@ class BookParser:
         locator = BookLocators.RATING
         classes = self.parent.select_one(locator).attrs['class']
         book_rating = [cls for cls in classes if cls != 'star-rating'] #['Three']
-        return book_rating[0]
+        rating_number = BookParser.RATINGS.get(book_rating[0]) # 3
+        return rating_number
 
     @property
     def price(self):
