@@ -20,7 +20,7 @@ class BookParser:
         self.parent = parent
 
     def __repr__(self):
-        return f"<Book '{self.title}', £{self.price} ({self.rating} stars)>"
+        return f"<Book '{self.title}', £{self.price} ({self.rating} {'stars' if self.rating > 1 else 'star'})>"
 
     @property
     def title(self):
