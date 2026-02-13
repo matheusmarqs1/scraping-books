@@ -1,4 +1,5 @@
 class BookLocators:
-    TITLE = 'h3 a'
-    RATING = 'p.star-rating'
-    PRICE = 'p.price_color'
+    TITLE = 'article.product_pod h3 a'
+    LINK = 'article.product_pod h3 a'
+    RATING = 'article.product_pod p.star-rating'
+    PRICE = 'article.product_pod p.price_color'

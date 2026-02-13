@@ -1,2 +1,2 @@
 class BooksPageLocators:
-    BOOK = 'article.product_pod'
+    BOOK = 'div.page_inner section li.col-xs-6.col-sm-4.col-md-3.col-lg-3'

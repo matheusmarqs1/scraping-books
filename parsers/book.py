@@ -19,6 +19,11 @@ class BookParser:
         return self.parent.select_one(locator).attrs['title']
 
     @property
+    def link(self):
+        locator = BookLocators.LINK
+        return self.parent.select_one(locator).attrs['href']
+
+    @property
     def rating(self):
         locator = BookLocators.RATING
         classes = self.parent.select_one(locator).attrs['class']
